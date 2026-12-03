@@ -4,20 +4,6 @@ API REST para registrar, consultar, actualizar y eliminar libros de una bibliote
 
 La conexión local usa **autenticación integrada de Windows**. La configuración está en [application.properties](src/main/resources/application.properties).
 
-## Ejecución local
-
-1. Ejecuta [database/sqlserver.sql](database/sqlserver.sql) en SQL Server Management Studio. Crea la base `evaluacion_practica_2` y la tabla `dbo.libros`.
-2. Con un JDK 25 de 64 bits, ejecuta estos comandos en PowerShell desde la raíz del proyecto.
-
-   ```powershell
-   New-Item -ItemType Directory -Force .local | Out-Null
-   Invoke-WebRequest 'https://repo.maven.apache.org/maven2/com/microsoft/sqlserver/mssql-jdbc_auth/13.6.2.x64/mssql-jdbc_auth-13.6.2.x64.dll' -OutFile '.local/mssql-jdbc_auth-13.6.2.x64.dll'
-   .\mvnw.cmd verify
-   java --enable-native-access=ALL-UNNAMED '-Djava.library.path=.local' -jar target/evaluacion_practica_2-0.0.1-SNAPSHOT.jar
-   ```
-
-   Desde IntelliJ o STS, puedes ejecutar `EvaluacionPractica2Application` con los argumentos de JVM `--enable-native-access=ALL-UNNAMED -Djava.library.path=.local` y la raíz del proyecto como directorio de trabajo.
-
 ## Endpoints
 
 URL base `http://localhost:8080`.
@@ -55,7 +41,3 @@ Usa el ID devuelto al registrar el libro y envía una cantidad entera mayor que 
 ```json
 { "cantidad": 3 }
 ```
-
-## Pruebas y cobertura
-
-`.\mvnw.cmd verify` ejecuta las pruebas con una base H2 de prueba. JaCoCo exige al menos **50 % de cobertura de líneas** y genera el informe en `target/site/jacoco/index.html`.
